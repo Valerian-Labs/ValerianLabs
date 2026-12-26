@@ -1,2 +1,2 @@
-import { SolutionsSection, ProcessSection, CtaBand } from '../components/Sections';
-export default function Services() { return <main className="inner-page"><h1 className="sr-only">Custom business software services</h1><SolutionsSection /><ProcessSection /><CtaBand /></main>; }
+import { SolutionsSection, FaqSection, CtaBand } from '../components/Sections';
+export default function Services() { return <main className="inner-page"><section className="inner-hero section"><div className="container"><p className="eyebrow">Services</p><h1>Digital solutions, built around <em>the way you work.</em></h1><p>Explore practical services across websites, software, operations and engineering. We can shape a project around a focused need or connected requirements.</p></div></section><SolutionsSection /><FaqSection /><CtaBand /></main>; }

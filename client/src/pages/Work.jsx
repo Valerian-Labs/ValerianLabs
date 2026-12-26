@@ -1,0 +1,8 @@
+import { Link } from 'react-router-dom';
+import { concepts } from '../data/showcase';
+import { getService } from '../data/services';
+import { CtaBand } from '../components/Sections';
+
+export default function Work() {
+  return <main className="inner-page"><section className="inner-hero section"><div className="container"><p className="eyebrow">Solution concepts</p><h1>Ideas shaped around <em>real work.</em></h1><p>These illustrative concepts show how a digital solution might address a familiar business challenge. They are examples for discussion, not completed client projects.</p></div></section><section className="concepts section section-tint"><div className="container">{concepts.map((concept) => <article className="work-concept" key={concept.number}><div className="work-concept-head"><span className="concept-label">Illustrative concept</span><span className="card-number">{concept.number}</span><h2>{concept.title}</h2><div className="concept-tags">{concept.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="work-concept-copy"><div><h3>The challenge</h3><p>{concept.problem}</p></div><div><h3>A possible approach</h3><p>{concept.approach}</p></div><div><h3>What it could improve</h3><p>{concept.benefit}</p></div><div className="work-service-links"><b>Relevant services</b>{concept.services.map((slug) => { const service = getService(slug); return <Link key={slug} to={`/services/${slug}`}>{service.title} ↗</Link>; })}</div><Link className="text-link dark-link" to={`/contact?service=${concept.services[0]}`}>Discuss a similar challenge <span>↗</span></Link></div></article>)}</div></section><CtaBand /></main>;
+}

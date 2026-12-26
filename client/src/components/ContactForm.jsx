@@ -1,15 +1,21 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { createLead } from '../services/api';
 import { trackEvent } from '../utils/analytics';
+import { getService } from '../data/services';
 
 const initialForm = { name: '', company: '', email: '', phone: '', industry: '', businessDescription: '', problemDescription: '', budgetRange: '' };
 
 export default function ContactForm() {
   const [formData, setFormData] = useState(initialForm);
+  const [searchParams] = useSearchParams();
+  const service = getService(searchParams.get('service'));
+  const [serviceInterest, setServiceInterest] = useState(service?.slug || '');
   const [submissionState, setSubmissionState] = useState({ status: 'idle', message: '' });
   const lastSubmission = useRef('');
   const hasTrackedStart = useRef(false);
   const updateField = (event) => setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
+  useEffect(() => setServiceInterest(service?.slug || ''), [service?.slug]);
   const submitForm = async (event) => {
     event.preventDefault();
     const submissionKey = JSON.stringify(formData);
@@ -23,7 +29,14 @@ export default function ContactForm() {
     lastSubmission.current = submissionKey;
     setSubmissionState({ status: 'loading', message: '' });
     try {
-      await createLead(formData);
+      const selectedService = getService(serviceInterest);
+      const leadData = selectedService ? { ...formData, businessDescription: `Service of interest: ${selectedService.title}${formData.businessDescription.trim() ? `\n\n${formData.businessDescription.trim()}` : ''}` } : formData;
+      if (leadData.businessDescription.length > 2000) {
+        lastSubmission.current = '';
+        setSubmissionState({ status: 'error', message: 'Please shorten the business description so it fits the enquiry form.' });
+        return;
+      }
+      await createLead(leadData);
       setFormData(initialForm);
       setSubmissionState({ status: 'success', message: 'Thanks — we received your enquiry and will be in touch soon.' });
       trackEvent('generate_lead', { form_name: 'contact' });
@@ -43,6 +56,7 @@ export default function ContactForm() {
       <div className="form-row"><Field label="Name" name="name" value={formData.name} onChange={updateField} required placeholder="Your name" /><Field label="Company" name="company" value={formData.company} onChange={updateField} required placeholder="Company name" /></div>
       <div className="form-row"><Field label="Email" name="email" type="email" value={formData.email} onChange={updateField} required placeholder="you@company.com" /><Field label="Phone / WhatsApp" name="phone" type="tel" value={formData.phone} onChange={updateField} placeholder="+91 00000 00000" /></div>
       <label htmlFor="industry">Industry<select id="industry" name="industry" value={formData.industry} onChange={updateField} required><option value="">Select your industry</option>{['Manufacturing', 'Distribution & Wholesale', 'Construction', 'Logistics', 'Retail', 'Professional Services', 'Other SME'].map((industry) => <option key={industry}>{industry}</option>)}</select></label>
+      <label htmlFor="serviceInterest">Service you are interested in <span className="optional-label">Optional</span><select id="serviceInterest" name="serviceInterest" value={serviceInterest} onChange={(event) => setServiceInterest(event.target.value)}><option value="">Not sure yet</option>{['website-development', 'custom-software', 'business-operations', 'ai-automation', 'api-integrations', 'seo-digital-growth', 'cloud-devops', 'support-consulting'].map((slug) => { const item = getService(slug); return <option key={slug} value={slug}>{item.title}</option>; })}</select></label>
       <Field label="What does your business do?" name="businessDescription" value={formData.businessDescription} onChange={updateField} placeholder="Tell us a little about your business" />
       <label htmlFor="problemDescription">What problem are you trying to solve?<textarea id="problemDescription" name="problemDescription" value={formData.problemDescription} onChange={updateField} rows="4" placeholder="What is currently manual, disconnected or slowing your team down?" required /></label>
       <label htmlFor="budgetRange">Optional budget range<select id="budgetRange" name="budgetRange" value={formData.budgetRange} onChange={updateField}><option value="">Select a range</option><option>₹1–5 lakh</option><option>₹5–10 lakh</option><option>₹10 lakh+</option><option>Not sure yet</option></select></label>

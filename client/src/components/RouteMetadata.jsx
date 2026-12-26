@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { initAnalytics, trackEvent, trackPageview } from '../utils/analytics';
+import { getService } from '../data/services';
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://example.com').replace(/\/$/, '');
+const SITE_URL = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '');
 
 const metadata = {
-  '/': ['Valerian Labs — Custom Business Software for Growing Companies', 'Valerian Labs builds custom CRM, ERP, inventory, dashboards and business software around the way your company works.'],
-  '/services': ['Valerian Labs — What We Build', 'Workflow, operations and reporting software designed around your business.'],
-  '/industries': ['Valerian Labs — Industries', 'Custom software for manufacturing, distribution, construction and growing SMEs.'],
-  '/about': ['Valerian Labs — How It Works', 'A practical, collaborative process for turning messy workflows into useful software.'],
-  '/contact': ['Valerian Labs — Start a Conversation', 'Tell us about your workflow and discover what thoughtful custom software can do.'],
+  '/': ['Valerian Labs — Digital Solutions for Growing Businesses', 'Valerian Labs builds websites, custom software and connected workflows around the way your business works.'],
+  '/services': ['Valerian Labs — Digital and Engineering Services', 'Explore website development, custom software, operations, automation, integrations, SEO and technical support.'],
+  '/work': ['Valerian Labs — Illustrative Solution Concepts', 'Explore illustrative concepts for connected operations, enquiry workflows and website lead handoffs.'],
+  '/industries': ['Valerian Labs — Industries and Business Workflows', 'Explore illustrative digital solution ideas for manufacturing, distribution, construction, logistics, retail and service businesses.'],
+  '/about': ['Valerian Labs — About and Delivery Process', 'Learn about Valerian Labs’ practical approach to scoping, designing, building and handing over digital solutions.'],
+  '/contact': ['Valerian Labs — Discuss Your Project', 'Share your business challenge and ask Valerian Labs about a custom project estimate.'],
   '/privacy': ['Valerian Labs — Privacy Policy', 'How we collect, use and protect information shared with us.'],
   '/terms': ['Valerian Labs — Terms of Use', 'Terms that apply when you use this website.'],
 };
@@ -19,7 +21,10 @@ export default function RouteMetadata() {
   useEffect(() => {
     initAnalytics();
     trackPageview(pathname);
-    const [title, description] = metadata[pathname] || ['Valerian Labs — Page Not Found', 'The page you requested could not be found.'];
+    const service = pathname.startsWith('/services/') ? getService(pathname.split('/')[2]) : undefined;
+    const [title, description] = service
+      ? [`Valerian Labs — ${service.title}`, `${service.short} Explore deliverables, planning notes and related services.`]
+      : metadata[pathname] || ['Valerian Labs — Page Not Found', 'The page you requested could not be found.'];
     document.title = title;
     const trackContactLink = (event) => {
       const link = event.target.closest?.('a');
@@ -57,7 +62,7 @@ export default function RouteMetadata() {
       '@type': 'Organization',
       name: 'Valerian Labs',
       url: SITE_URL,
-      description: 'Custom business software for growing companies.',
+      description: 'Digital solutions and software engineering for growing businesses.',
       areaServed: ['Raipur', 'Chhattisgarh', 'India'],
     });
     let canonical = document.head.querySelector('link[rel="canonical"]');

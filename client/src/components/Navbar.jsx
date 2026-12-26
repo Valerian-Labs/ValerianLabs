@@ -17,6 +17,7 @@ export default function Navbar() {
         </button>
         <nav className={`primary-nav ${isOpen ? 'open' : ''}`} aria-label="Primary navigation">
           <NavLink to="/services" onClick={closeMenu}>What we build</NavLink>
+          <NavLink to="/work" onClick={closeMenu}>Solutions</NavLink>
           <NavLink to="/about" onClick={closeMenu}>How it works</NavLink>
           <NavLink to="/industries" onClick={closeMenu}>Industries</NavLink>
           <Link to="/contact" className="nav-cta" onClick={() => { closeMenu(); trackEvent('navigation_cta_click', { location: 'header' }); }}>Start a conversation <span>↗</span></Link>

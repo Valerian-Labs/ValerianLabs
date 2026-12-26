@@ -1,0 +1,10 @@
+export const faqs = [
+  { question: 'Which services can I discuss with Valerian Labs?', answer: 'We can discuss websites, custom software, business operations tools, AI and automation, integrations, digital growth, deployment and technical support. The right fit depends on the problem and the delivery scope.' },
+  { question: 'How do you estimate project cost?', answer: 'We first understand the outcome, users and constraints. An estimate can then account for scope, complexity, integrations, data migration, hosting and any support requirements. We do not publish fixed prices because each project is different.' },
+  { question: 'How long can a project take?', answer: 'Timing depends on the agreed deliverables, feedback, integrations and access to information. We discuss milestones after understanding the work rather than promise a timeline before scoping it.' },
+  { question: 'Can you improve an existing website or application?', answer: 'Yes, we can discuss targeted improvements, maintenance or a technical review. Access to the existing code, hosting and relevant documentation may be needed to assess the work.' },
+  { question: 'Can you connect software we already use?', answer: 'Often, if the tools provide suitable APIs or other supported ways to exchange data. Provider access, plan limits, security and data quality affect what an integration can do.' },
+  { question: 'Who owns the source code and documentation?', answer: 'Ownership, repository access, third-party components and handover materials are defined in the project agreement. We make those arrangements clear before delivery begins.' },
+  { question: 'What happens after launch?', answer: 'The handover can include deployment notes and agreed documentation. Ongoing maintenance or further improvements can be scoped separately based on what the project needs.' },
+  { question: 'How do I get started?', answer: 'Use the enquiry form to share your business, the problem you are solving and any relevant constraints. You do not need a finished specification to start the conversation.' },
+];
